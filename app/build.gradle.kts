@@ -2,6 +2,10 @@ plugins {
     id("com.android.application")
 }
 
+// Single source of truth for releases: bump VERSION (e.g. v0.0.2).
+val appVersionName = rootProject.file("VERSION").readText().trim()
+val (major, minor, patch) = appVersionName.removePrefix("v").split(".").map(String::toInt)
+
 android {
     namespace = "io.github.ndevlabs.lsb"
     compileSdk = 34
@@ -10,8 +14,8 @@ android {
         applicationId = "io.github.ndevlabs.lsb"
         minSdk = 29
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = major * 10000 + minor * 100 + patch
+        versionName = appVersionName
     }
 
     compileOptions {

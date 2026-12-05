@@ -12,10 +12,13 @@ if [ ! -f local.properties ]; then
     printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
 fi
 
+# Single source of truth for releases: bump VERSION (e.g. v0.0.2).
+VERSION_NAME=$(tr -d '[:space:]' < VERSION)
+
 gradle --console=plain :app:assembleDebug
 
-OUT="dist/io.github.ndevlabs.lsb.apk"
+OUT="dist/io.github.ndevlabs.lsb-$VERSION_NAME.apk"
 mkdir -p dist
 cp app/build/outputs/apk/debug/app-debug.apk "$OUT"
 chmod 644 "$OUT"
-echo "APK: $(pwd)/$OUT"
+echo "APK: $(pwd)/$OUT (version $VERSION_NAME)"
